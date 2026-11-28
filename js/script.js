@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     navLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href) === `#${currentId}`);
+      link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
     });
   }
 
