@@ -1,4 +1,4 @@
-// Creative by Divya — site interactions
+// Creative by Divya — site interactions & 3D Character Cursor Tilt Effect
 
 document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.querySelectorAll('nav a');
@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     navLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+      link.classList.toggle('active', link.getAttribute('href) === `#${currentId}`);
     });
   }
 
@@ -36,4 +36,31 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Mouse Cursor Face / Character 3D Tilt Effect
+  const heroVisual = document.getElementById('heroVisual');
+  const characterImg = document.getElementById('characterImg');
+
+  if (heroVisual && characterImg) {
+    document.addEventListener('mousemove', (e) => {
+      const rect = heroVisual.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      // Mouse ki position center se calculate karna
+      const mouseX = e.clientX - centerX;
+      const mouseY = e.clientY - centerY;
+
+      // Rotation angles (3D tilt effect)
+      const rotateY = (mouseX / (window.innerWidth / 2)) * 18;  // Left-Right tilt
+      const rotateX = -(mouseY / (window.innerHeight / 2)) * 15; // Up-Down tilt
+
+      characterImg.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+    });
+
+    // Jab mouse screen se bahar jaye to wapas normal ho jaye
+    document.addEventListener('mouseleave', () => {
+      characterImg.style.transform = `rotateX(0deg) rotateY(0deg) scale(1)`;
+    });
+  }
 });
