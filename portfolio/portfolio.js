@@ -5,6 +5,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxContent = document.getElementById('lightboxContent');
   const closeLightbox = document.getElementById('closeLightbox');
 
+  // Helper Function: Kisi bhi YouTube URL se clean Embed URL banane ke liye
+  function getYouTubeEmbedUrl(url) {
+    const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+    const match = url.match(regExp);
+    const videoId = (match && match[1]) ? match[1] : null;
+    
+    return videoId 
+      ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1` 
+      : url;
+  }
+
   // Category Filter Logic
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -30,7 +41,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const src = card.getAttribute('data-src');
 
       if (type === 'youtube') {
-        lightboxContent.innerHTML = `<iframe src="${src}?autoplay=1&rel=0&modestbranding=1" style="width: 85vw; height: 80vh; border-radius: 14px; border: none;" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+        const embedUrl = getYouTubeEmbedUrl(src);
+        lightboxContent.innerHTML = `<iframe src="${embedUrl}" style="width: 85vw; height: 80vh; border-radius: 14px; border: none;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
       } else if (type === 'video') {
         lightboxContent.innerHTML = `<video src="${src}" controls autoplay controlslist="nodownload" oncontextmenu="return false;"></video>`;
       } else {
